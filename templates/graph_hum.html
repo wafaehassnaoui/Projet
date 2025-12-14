@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Graphe Humidité</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Graphe Humidité</h1>
+
+  <button onclick="location.href='/'">⬅ Retour au Dashboard</button>
+
+  <div style="max-width: 900px; margin-top: 20px;">
+    <canvas id="humChart"></canvas>
+  </div>
+
+  <script>
+    async function loadData() {
+      const r = await fetch("/api/");
+      const data = await r.json();
+
+      const labels = data.map(x => x.dt);
+      const values = data.map(x => x.humidity);
+
+      const ctx = document.getElementById("humChart");
+
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "Humidité (%)",
+            data: values,
+            tension: 0.2
+          }]
+        }
+      });
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
